@@ -20,7 +20,9 @@ export default function Capture(){
     const [facing, setFacing] = useState<CameraType>('back');
     const [flash, setFlash] = useState<'off' | 'on' | 'auto'>('off');
     const [permission, requestPermission] = useCameraPermissions();
-    const [mediaPermission, requestMediaPermission] = MediaLibrary.usePermissions();
+  const [mediaPermission, requestMediaPermission] = MediaLibrary.usePermissions({
+      granularPermissions: ["photo"],
+    });
     const cameraRef = useRef<CameraView>(null);
     const insets = useSafeAreaInsets();
     const [uploading, setUploading] = useState(false);

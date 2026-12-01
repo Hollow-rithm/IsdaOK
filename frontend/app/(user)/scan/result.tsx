@@ -55,7 +55,7 @@ export default function ViewImage () {
 
     const saveResult = async (silent?: boolean) => {
     try {
-        const { status } = await MediaLibrary.requestPermissionsAsync();
+        const { status } = await MediaLibrary.requestPermissionsAsync(false, ["photo"]);
         if (status !== 'granted') {
             if(!silent) Alert.alert('Permission required', 'Allow access to save to gallery.');
             return;

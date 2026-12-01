@@ -70,7 +70,7 @@ export default function HistoryDetails() {
 
     const saveResult = async () => {
         try {
-            const { status } = await MediaLibrary.requestPermissionsAsync();
+            const { status } = await MediaLibrary.requestPermissionsAsync(false, ["photo"]);
             if (status !== "granted") {
                 Alert.alert("Permission required", "Allow access to save to gallery.");
                 return;
